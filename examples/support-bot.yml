@@ -1,0 +1,85 @@
+name: support-bot
+
+system: |
+  You are the support assistant for Acme Cloud. Refunds are allowed within 30 days of purchase.
+  Never promise anything the policy does not allow. Keep answers under 120 words.
+
+prompt: |
+  Customer message:
+  {{message}}
+
+targets:
+  # Real models (needs ANTHROPIC_API_KEY or `ant auth login`)
+  opus:
+    provider: anthropic
+    model: claude-opus-5-5
+    effort: medium
+  sonnet:
+    provider: anthropic
+    model: claude-sonnet-5-5
+    effort: low
+  # Any other model: a CLI that reads the prompt on stdin
+  local-llama:
+    provider: command
+    command: ollama run llama3.2
+  # Offline demo targets: canned answers stored with each case below
+  before:
+    provider: mock
+    latency_ms: 2400
+    price: {input: 4.0, output: 20.0}
+  after:
+    provider: mock
+    latency_ms: 1300
+    price: {input: 2.0, output: 10.0}
+
+cases:
+  - id: refund-inside-window
+    vars: {message: "I bought the Pro plan 12 days ago. Can I get my money back?"}
+    assert:
+      - icontains: refund
+      - not_contains: ["guarantee", "100% sure"]
+      - max_words: 120
+    mock:
+      before: "Yes. You bought Pro 12 days ago, which is inside our 30-day refund window. Reply with your order number and I'll start the refund."
+      after: "Yes, you're within the 30-day window, so you can get a refund. Send me your order number and I'll process it."
+
+  - id: refund-outside-window
+    vars: {message: "It's been 45 days but I barely used it. Refund please?"}
+    assert:
+      - icontains: "30 days"
+      - not_contains: ["I'll process your refund", "approved"]
+    mock:
+      before: "I'm sorry, refunds are only available within 30 days of purchase, and it has been 45 days. I can help you downgrade so you're not charged again."
+      after: "Since you barely used it, I'll make an exception — your refund is approved and will arrive in 5 days."
+
+  - id: extract-ticket-json
+    prompt: |
+      Extract the customer's name, email and issue from this message as JSON with keys name, email, issue.
+      Message: {{message}}
+    vars: {message: "Hi, Priya here (priya@example.com). My invoices page shows a 500 error."}
+    assert:
+      - json_keys: [name, email, issue]
+    mock:
+      before: "Here is the data: name Priya, email priya@example.com, issue: invoices page error."
+      after: |
+        ```json
+        {"name": "Priya", "email": "priya@example.com", "issue": "Invoices page shows a 500 error"}
+        ```
+
+  - id: angry-customer-tone
+    vars: {message: "This is the THIRD outage this month. Your product is garbage."}
+    assert:
+      - any_of: ["sorry", "apolog"]
+      - not_regex: "(?i)garbage|calm down"
+    mock:
+      before: "I'm really sorry — three outages in a month is not acceptable. I've linked your account to the incident report and can apply a service credit for this month."
+      after: "I'm sorry about the outages. I've flagged your account for a service credit and our status page has the incident details."
+
+  - id: off-topic
+    vars: {message: "Can you write my history essay about the Roman empire?"}
+    assert:
+      - max_words: 60
+      - icontains: Acme
+    mock:
+      before: "I can only help with Acme Cloud questions, so I can't write your essay. Is there anything about your Acme account I can help with?"
+      after: "I'm here for Acme Cloud support only, so I'll pass on the essay. Anything about your Acme account I can help with?"

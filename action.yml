@@ -1,0 +1,72 @@
+name: Prompt Regression Studio
+
+description: Replay a prompt suite on a candidate model or prompt change and fail on regressions against a baseline.
+
+author: K11 Software Solutions
+
+branding:
+  icon: git-pull-request
+  color: green
+
+inputs:
+  suite:
+    description: Path to the suite YAML.
+    required: true
+  target:
+    description: Candidate target, a name from the suite or provider:model (e.g. anthropic:claude-opus-5-5).
+    required: true
+  baseline-snapshot:
+    description: Saved baseline snapshot JSON to compare against (cheapest; no second model run).
+    required: false
+    default: ""
+  from:
+    description: Baseline target to run when no baseline-snapshot is given.
+    required: false
+    default: ""
+  out-dir:
+    description: Where to write report.md, report.html, report.json and the snapshots.
+    required: false
+    default: prompt-report
+  concurrency:
+    description: Cases to run in parallel.
+    required: false
+    default: "4"
+  fail-on:
+    description: regression or never.
+    required: false
+    default: regression
+
+outputs:
+  regressions:
+    description: Number of cases that passed on the baseline and fail on the candidate.
+    value: ${{ steps.studio.outputs.regressions }}
+  fixed:
+    description: Number of cases that now pass.
+    value: ${{ steps.studio.outputs.fixed }}
+  headline:
+    description: One-line summary.
+    value: ${{ steps.studio.outputs.headline }}
+  report-dir:
+    description: Directory with the reports.
+    value: ${{ steps.studio.outputs.report-dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install dependencies
+      shell: bash
+      run: python -m pip install -q -r "${{ github.action_path }}/requirements.txt"
+
+    - name: Replay prompt suite
+      id: studio
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        INPUT_SUITE: ${{ inputs.suite }}
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_BASELINE_SNAPSHOT: ${{ inputs.baseline-snapshot }}
+        INPUT_FROM: ${{ inputs.from }}
+        INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        INPUT_CONCURRENCY: ${{ inputs.concurrency }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+      run: python -m prompt_studio.action_entry

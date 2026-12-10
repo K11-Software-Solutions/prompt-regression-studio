@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-regression-studio"
+version = "0.1.0"
+description = "Snapshot prompt suites, replay them across model versions and providers, and get a before/after migration report"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Kavita Jadhav"}]
+dependencies = ["PyYAML>=6.0", "anthropic>=2.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+prompt-studio = "prompt_studio.cli:main"
+
+[tool.setuptools]
+packages = ["prompt_studio"]

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest tests/ -q
+
+  action-self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: studio
+        uses: ./
+        with:
+          suite: examples/support-bot.yml
+          from: before
+          target: after
+          fail-on: never
+      - name: Expect the demo to find its planted regression
+        run: test "${{ steps.studio.outputs.regressions }}" = "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prompt-report
+          path: prompt-report/
