@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in Prompt Regression Studio does not work as documented
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version or tag
+      placeholder: "v0.1.0, or uses: kavitaj11/prompt-regression-studio@v0"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options: [GitHub Action, Command line, Python API]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Workflow snippet or command, and the smallest input that shows the problem. Remove secrets.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or logs
+      render: text

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/kavitaj11/prompt-regression-studio/security/advisories/new
+    about: Report security problems privately, never in a public issue.
+  - name: Commercial support (K11 Software Solutions)
+    url: https://k11softwaresolutions.com
+    about: Onboarding, custom policies and support with response times.
