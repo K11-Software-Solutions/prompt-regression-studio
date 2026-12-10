@@ -37,7 +37,7 @@ jobs:
           fail-on: never
       - name: Expect the demo to find its planted regression
         run: test "${{ steps.studio.outputs.regressions }}" = "1"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: prompt-report
           path: prompt-report/
