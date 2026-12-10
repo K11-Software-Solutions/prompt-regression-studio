@@ -155,6 +155,10 @@ jobs:
 Use `from: <target>` instead of `baseline-snapshot` to run both sides in the job (for model migrations).
 Outputs: `regressions`, `fixed`, `headline`, `report-dir`. The Markdown report goes to the job summary.
 
+## Documentation
+
+The full [user manual](artifacts/doc/USER_MANUAL.md) covers every command, setting and rule, with recipes and troubleshooting.
+
 ## Development
 
 ```bash
