@@ -14,7 +14,7 @@ Prompt Regression Studio is a K11 Software Solutions product. We take security r
 Please **do not open a public issue** for security problems.
 
 Report privately through GitHub: **Security → Report a vulnerability** on
-[prompt-regression-studio](https://github.com/kavitaj11/prompt-regression-studio/security/advisories/new), or email **k11softwaresolutions@gmail.com** with "SECURITY: Prompt Regression Studio" in the subject.
+[prompt-regression-studio](https://github.com/K11-Software-Solutions/prompt-regression-studio/security/advisories/new), or email **k11softwaresolutions@gmail.com** with "SECURITY: Prompt Regression Studio" in the subject.
 
 Include the version or tag, what you found, how to reproduce it, and the impact you expect.
 

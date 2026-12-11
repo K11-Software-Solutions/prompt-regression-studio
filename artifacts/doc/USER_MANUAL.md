@@ -38,7 +38,7 @@ Prompt Regression Studio:
 Requires Python 3.10 or newer.
 
 ```bash
-pip install git+https://github.com/kavitaj11/prompt-regression-studio
+pip install git+https://github.com/K11-Software-Solutions/prompt-regression-studio
 prompt-studio --version
 ```
 
@@ -336,7 +336,7 @@ customer data or secrets.
 
 ```yaml
 - id: studio
-  uses: kavitaj11/prompt-regression-studio@v0
+  uses: K11-Software-Solutions/prompt-regression-studio@v0
   env:
     ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
   with:

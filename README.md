@@ -3,9 +3,9 @@
 K11 Software Solutions tool for changing models and prompts without guessing: snapshot a prompt suite,
 replay it on another model or prompt version, and get a before/after report.
 
-[![Release](https://img.shields.io/github/v/release/kavitaj11/prompt-regression-studio)](https://github.com/kavitaj11/prompt-regression-studio/releases)
-[![CI](https://github.com/kavitaj11/prompt-regression-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/kavitaj11/prompt-regression-studio/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/kavitaj11/prompt-regression-studio)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/K11-Software-Solutions/prompt-regression-studio)](https://github.com/K11-Software-Solutions/prompt-regression-studio/releases)
+[![CI](https://github.com/K11-Software-Solutions/prompt-regression-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/K11-Software-Solutions/prompt-regression-studio/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/K11-Software-Solutions/prompt-regression-studio)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
 ## The problem
@@ -53,7 +53,7 @@ prompt-studio migrate examples/support-bot.yml --from anthropic:claude-sonnet-5-
 ## Quickstart
 
 ```bash
-pip install git+https://github.com/kavitaj11/prompt-regression-studio
+pip install git+https://github.com/K11-Software-Solutions/prompt-regression-studio
 ant auth login            # or set ANTHROPIC_API_KEY
 
 prompt-studio run my-suite.yml --target opus --out snapshots/main.json      # record a baseline
@@ -139,7 +139,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: studio
-        uses: kavitaj11/prompt-regression-studio@v0
+        uses: K11-Software-Solutions/prompt-regression-studio@v0
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         with:
@@ -172,16 +172,16 @@ Tests stub the Anthropic client, so they make no API calls.
 
 ## Related K11 tools
 
-- [PR Risk Radar](https://github.com/kavitaj11/pr-risk-radar-ai): risk scoring for AI pull requests
-- [LLM Eval Drift Watcher](https://github.com/kavitaj11/llm-eval-drift-watcher): quality drift across releases
-- [MCP Trust Scanner](https://github.com/kavitaj11/mcp-trust-scanner): security scoring for MCP server configs
-- [RAI Policy-as-Code](https://github.com/kavitaj11/rai-policy-as-code): Responsible AI merge gates
+- [PR Risk Radar](https://github.com/K11-Software-Solutions/pr-risk-radar-ai): risk scoring for AI pull requests
+- [LLM Eval Drift Watcher](https://github.com/K11-Software-Solutions/llm-eval-drift-watcher): quality drift across releases
+- [MCP Trust Scanner](https://github.com/K11-Software-Solutions/mcp-trust-scanner): security scoring for MCP server configs
+- [RAI Policy-as-Code](https://github.com/K11-Software-Solutions/rai-policy-as-code): Responsible AI merge gates
 
-See all five working together on one AI app in the [AI Assurance Demo](https://github.com/kavitaj11/ai-assurance-demo).
+See all five working together on one AI app in the [AI Assurance Demo](https://github.com/K11-Software-Solutions/ai-assurance-demo).
 
 ## Support
 
-- Questions and bugs: [GitHub issues](https://github.com/kavitaj11/prompt-regression-studio/issues) · see [SUPPORT.md](SUPPORT.md)
+- Questions and bugs: [GitHub issues](https://github.com/K11-Software-Solutions/prompt-regression-studio/issues) · see [SUPPORT.md](SUPPORT.md)
 - Security reports: [SECURITY.md](SECURITY.md)
 - Commercial support and onboarding: K11 Software Solutions, [k11softwaresolutions.com](https://k11softwaresolutions.com)
 

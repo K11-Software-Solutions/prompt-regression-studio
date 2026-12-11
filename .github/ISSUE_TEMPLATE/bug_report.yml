@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Version or tag
-      placeholder: "v0.1.0, or uses: kavitaj11/prompt-regression-studio@v0"
+      placeholder: "v0.1.0, or uses: K11-Software-Solutions/prompt-regression-studio@v0"
     validations:
       required: true
   - type: dropdown

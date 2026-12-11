@@ -32,4 +32,4 @@ By submitting a contribution you agree that it is licensed under the project's
 ## Releases
 
 Maintainers release by pushing a tag `vX.Y.Z`. The release workflow runs the tests, publishes a GitHub
-release and moves the major tag (for example `v0`) so `uses: kavitaj11/prompt-regression-studio@v0` picks it up.
+release and moves the major tag (for example `v0`) so `uses: K11-Software-Solutions/prompt-regression-studio@v0` picks it up.
