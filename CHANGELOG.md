@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+- Moved to the K11-Software-Solutions GitHub organization: use `uses: K11-Software-Solutions/prompt-regression-studio@v0`.
+  The old `kavitaj11/prompt-regression-studio` path redirects.
 - Company product files: security policy, support, contributing guide, code of conduct, NOTICE,
   issue and pull request templates, CODEOWNERS, Dependabot and a release workflow.
 
